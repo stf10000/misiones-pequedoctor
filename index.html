@@ -6,10 +6,14 @@
 <title>Misiones de Autonomía - Pequedoctor</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0A0E1A">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Misiones Pequedoctor">
+<meta name="apple-mobile-web-app-title" content="Misiones">
 <style>
 :root{--bg:#0A0E1A;--card:rgba(255,255,255,0.04);--card-h:rgba(255,255,255,0.07);--border:rgba(255,255,255,0.08);--border-h:rgba(255,255,255,0.15);--green:#2A9D8F;--orange:#FF8C42;--red:#E63946;--purple:#6A4C93;--gold:#F0C040;--blue:#457B9D;--t1:#F0F4F8;--t2:#8B95A7;--t3:#5A6478}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -17,6 +21,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(42,157,143,0.12),transparent 40%),radial-gradient(ellipse at 80% 100%,rgba(255,140,66,0.08),transparent 40%);pointer-events:none;z-index:0}
 body>*{position:relative;z-index:1}
 .header{width:100%;max-width:460px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding:12px 4px}
+.logo-brand{display:flex;align-items:center;gap:8px}
+.logo-img{width:28px;height:28px;border-radius:7px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
 .logo-text{font-size:13px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;background:linear-gradient(135deg,#2A9D8F,#FF8C42);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .streak-container{display:flex;gap:2px;align-items:center;background:var(--card);padding:6px 10px;border-radius:20px;border:1px solid var(--border)}
 .streak-label{font-size:10px;color:var(--t3);margin-right:4px;font-weight:600}
@@ -29,7 +35,8 @@ body>*{position:relative;z-index:1}
 .btn-info svg{width:14px;height:14px}
 
 #pantalla-edad{width:100%;max-width:440px;padding-top:20px;animation:fadeIn .6s;flex:1;display:flex;flex-direction:column;justify-content:center}
-.app-icon{width:72px;height:72px;margin:0 auto 16px;border-radius:18px;background:linear-gradient(135deg,#2A9D8F,#1D3557);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(42,157,143,0.3)}
+.app-icon{width:76px;height:76px;margin:0 auto 16px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid rgba(255,255,255,0.14);box-shadow:0 12px 30px rgba(42,157,143,0.3)}
+.app-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .app-icon svg{width:36px;height:36px;color:#fff}
 #pantalla-edad h1{font-size:30px;margin-bottom:6px;line-height:1.2;font-weight:800;letter-spacing:-0.5px}
 #pantalla-edad .subtitulo{font-size:15px;color:var(--t2);margin-bottom:24px;line-height:1.5}
@@ -141,7 +148,10 @@ body>*{position:relative;z-index:1}
 <body>
 
 <div class="header">
-  <div class="logo-text">PEQUEDOCTOR</div>
+  <div class="logo-brand">
+    <img src="icon-192.png" alt="Logo Pequedoctor" class="logo-img">
+    <div class="logo-text">PEQUEDOCTOR</div>
+  </div>
   <div style="display:flex;align-items:center">
     <div class="streak-container">
       <span class="streak-label">Racha</span>
@@ -192,7 +202,7 @@ body>*{position:relative;z-index:1}
 </div>
 
 <div id="pantalla-edad">
-  <div class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+  <div class="app-icon"><img src="icon-192.png" alt="Logo Pequedoctor"></div>
   <h1>Misiones de Autonomía</h1>
   <p class="subtitulo">Selecciona el rango de edad para comenzar la aventura diaria</p>
   <button class="btn-edad btn-exploradores" data-edad="exploradores">
@@ -365,11 +375,63 @@ function init(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init)}else{init()}
 
 // ===== PWA =====
-var evInst=null;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evInst=e;document.getElementById('instalar-app').style.display='block';document.getElementById('btn-instalar').style.display='block';document.getElementById('instrucciones-manual').style.display='none'});
-function instalarApp(){if(evInst){evInst.prompt();evInst.userChoice.then(function(){evInst=null;document.getElementById('instalar-app').style.display='none'})}else{document.getElementById('instrucciones-manual').style.display='block';document.getElementById('btn-instalar').style.display='none'}}
-window.addEventListener('appinstalled',function(){document.getElementById('instalar-app').style.display='none'});
-setTimeout(function(){var d=document.getElementById('instalar-app');if(d&&d.style.display!=='block')d.style.display='block'},5000);
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (err) {
+      console.log('Error al registrar SW:', err);
+    });
+  });
+}
+
+function esAppInstalada() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function esNavegadorInterno() {
+  return /FBAN|FBAV|Instagram|WhatsApp|TikTok|Line/i.test(navigator.userAgent || '');
+}
+
+var evInst = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  evInst = e;
+  if (!esAppInstalada()) {
+    document.getElementById('instalar-app').style.display = 'block';
+    document.getElementById('btn-instalar').style.display = 'block';
+    document.getElementById('instrucciones-manual').style.display = 'none';
+  }
+});
+
+function instalarApp() {
+  if (evInst) {
+    evInst.prompt();
+    evInst.userChoice.then(function (choice) {
+      evInst = null;
+      if (choice && choice.outcome === 'accepted') {
+        document.getElementById('instalar-app').style.display = 'none';
+      }
+    });
+  } else {
+    var instr = document.getElementById('instrucciones-manual');
+    if (esNavegadorInterno()) {
+      instr.innerHTML = '<strong>Abre esta página en Chrome o Safari:</strong> Si entraste desde Instagram, Facebook o WhatsApp, toca el menú (⋯ o compartir) y elige <em>"Abrir en el navegador"</em> para poder agregarla a tu pantalla de inicio.';
+    }
+    instr.style.display = 'block';
+    document.getElementById('btn-instalar').style.display = 'none';
+  }
+}
+
+window.addEventListener('appinstalled', function () {
+  document.getElementById('instalar-app').style.display = 'none';
+});
+
+if (!esAppInstalada()) {
+  setTimeout(function () {
+    if (esAppInstalada()) return;
+    var d = document.getElementById('instalar-app');
+    if (d && d.style.display !== 'block') d.style.display = 'block';
+  }, 1500);
+}
 </script>
 </body>
 </html>
